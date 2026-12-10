@@ -457,6 +457,6 @@ function creator(keepName){
   };
 }
 window.addEventListener('pagehide',()=>{if(app.dataset.mode==='world'){const p=WORLD.pos();s.wpos=[p.x,p.y]}save()});
-title();
+(window.__gate||Promise.resolve()).then(title,()=>{});
 window.__G={get s(){return s},goScene,SC:()=>SC,WORLD};
 })();
