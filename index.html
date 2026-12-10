@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#0b1c1f">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Alen'den Yol Arkadaşına</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2427'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23ffd9cc'/%3E%3Cpath d='M8 44h48v12H8z' fill='%230a1d20'/%3E%3Cpath d='M14 44V30l12-8 12 8v14z' fill='%23ff7a5c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
@@ -171,7 +173,7 @@ h1,h2,.tlogo,.cn{font-family:"Young Serif",Georgia,serif;font-weight:400;line-he
 <script>
 (function(){var H="522185c90c72e9cb8b82404892fadf26e467d9160133eb96bfdefaae5c0a46b8",k=(location.hash.match(/k=([A-Za-z0-9]+)/)||[])[1];try{if(k)localStorage.setItem("ya-k",k);k=k||localStorage.getItem("ya-k")}catch(e){}
 function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
-window.__gate=(k?sha(k):Promise.resolve("")).then(function(h){if(h!==H){document.documentElement.innerHTML='<body style="margin:0;height:100vh;display:grid;place-items:center;background:#0b1c1f;color:#a7c1bb;font:17px Georgia,serif;text-align:center;padding:24px">Bu sayfa özel bir davetle açılır.</body>';throw 0}});
+window.__gate=(k?sha(k):Promise.resolve("")).then(function(h){if(h!==H){document.documentElement.innerHTML='<body style="margin:0;height:100vh;display:grid;place-items:center;background:#0b1c1f;color:#a7c1bb;font:17px Georgia,serif;text-align:center;padding:24px">Bu sayfa özel bir davetle açılır.</body>';throw 0}if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})});
 })();
 </script>
 <script src="js/art.js"></script>
