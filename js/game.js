@@ -13,7 +13,7 @@ const fresh=()=>({name:'Hanife',me:defMe(),stats:{sezgi:3,kariyer:3,bag:4,huzur:
 let settings={voice:1,narr:1,music:1,fast:0};
 try{Object.assign(settings,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem(SKEY,JSON.stringify(settings))}catch(e){}};
-const G={s:null,name:()=>esc(G.s.name),P:()=>G.s.partner==='deniz'?'Deniz':G.s.partner==='kaan'?'Kaan':''};
+const G={s:null,name:()=>esc(G.s.name),P:()=>G.s.partner==='deniz'?'Deniz':G.s.partner==='kaan'?'Alen':''};
 let SC,s,prev=null;
 function setS(ns){s=ns;G.s=ns;SC=STORY.SC(G)}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
@@ -262,7 +262,7 @@ act.addEventListener('click',()=>{unlock();const sp=nearCur;if(!sp)return;SFX.ta
   if(sp.kind==='ferry'){act.classList.remove('on');SFX.horn();WORLD.sail(sp.id,()=>toast(WORLD.PIERS[WORLD.FERRY[sp.id]][2]+' iskelesi'));return}
   if(sp.kind==='enc'){s.enc[sp.id]=1;leaveWorld();return fadeTo(()=>goScene('e_'+sp.id))}
   if(s.wmode==='meet'){
-    const m={deniz:['Deniz\'le buluş','Bu yol bir restorasyon mimarına çıkıyor.',()=>{s.partner='deniz'},'c2d'],kaan:['Kaan\'ın meyhanesine gir','Bu yol bir gazeteciye çıkıyor.',()=>{s.partner='kaan'},'c2k'],ev:['Kimseyi arama','Önce kendi hayatın. Bu yol seni yalnız ama özgür bırakır.',()=>{s.partner=null;applyD({kariyer:1})},'c2n']}[sp.id];
+    const m={deniz:['Deniz\'le buluş','Bu yol bir restorasyon mimarına çıkıyor.',()=>{s.partner='deniz'},'c2d'],kaan:['Alen\'in meyhanesine gir','Bu yol bir gazeteciye çıkıyor.',()=>{s.partner='kaan'},'c2k'],ev:['Kimseyi arama','Önce kendi hayatın. Bu yol seni yalnız ama özgür bırakır.',()=>{s.partner=null;applyD({kariyer:1})},'c2n']}[sp.id];
     return sheet(m[0],m[1],[[ 'Evet, bu yol',()=>{prev=JSON.stringify(s);m[2]();s.wpos=null;s.wmode=null;leaveWorld();s.wmode=null;fadeTo(()=>goScene(m[3]))}],['Biraz daha dolaş',null]]);
   }
   if(sp.id==='ev'){if(!s.f.rest){s.f.rest=1;applyD({huzur:1});toast(fam()?'Evde bir saat. Bir sarılma, bir çay. Dosya kapıda bekliyor.':'Evde bir saat; sessizlik iyi geldi.')}else toast('Ev sessiz. Dava bekliyor.');return}
@@ -401,7 +401,7 @@ function ending(){
   const e=ENDS.find(x=>x[1]()),k=s.stats,L=[];
   L.push(k.kariyer>=8?'Adın, davranış analizi denince akla gelen ilk isim. Öğrencilerin seni "odaya girip çıkan kadın" diye anlatıyor.':k.kariyer>=5?'İşinde saygı duyulan, sessiz bir uzmansın; ses çıkarmadan çok şeyi değiştirdin.':'Kariyerin hiçbir zaman hayatının merkezinde olmadı; olmasını da istemedin belki.');
   if(s.partner==='deniz')L.push(s.f.ayv?'Ayvalık\'ta, penceresi denize bakan odada birlikte yaşlanıyorsunuz. Deniz artık kirişleri değil, günleri onarıyor.':s.f.dist?'Deniz\'le aranızda yıllarca bir köprü vardı. Köprüler ayakta kalır, ama üzerinde hep rüzgâr eser.':s.f.sevim?'Sevim Hanım son yıllarını sizin evde, seni "Gülten" diye çağırarak geçirdi. Bunu hiç düzeltmedin.':'Deniz\'le hayatınız, onun restore ettiği evler gibi: eski, sağlam, yer yer yenilenmiş.');
-  else if(s.partner==='kaan')L.push(s.f.divorced?'Kaan\'la yolların ayrıldı. Bazen bir gazete köşesinde adını görüyorsun; hâlâ iyi yazıyor, hâlâ fazla şey biliyor.':s.f.elif?'Elif artık otuzunda; seni "ikinci annem" diye tanıştırıyor, gerçekte hangisi olduğunu ikiniz de bilseniz.':s.f.therapy?'Kaan\'la bir sırrın üzerine yeniden bir ev kurdunuz. Temeli çatlak ama ayakta.':'Kaan\'la hayat, sonu hiç yazılmamış bir haber gibi: hâlâ heyecanlı, hâlâ bitmemiş.');
+  else if(s.partner==='kaan')L.push(s.f.divorced?'Alen\'le yolların ayrıldı. Bazen bir gazete köşesinde adını görüyorsun; hâlâ iyi yazıyor, hâlâ fazla şey biliyor.':s.f.elif?'Elif artık otuzunda; seni "ikinci annem" diye tanıştırıyor, gerçekte hangisi olduğunu ikiniz de bilseniz.':s.f.therapy?'Alen\'le bir sırrın üzerine yeniden bir ev kurdunuz. Temeli çatlak ama ayakta.':'Alen\'le hayat, sonu hiç yazılmamış bir haber gibi: hâlâ heyecanlı, hâlâ bitmemiş.');
   else L.push('Hayatını kimseyle paylaşmadın, ama kimseden de saklamadın.'+(s.f.cat?' Tarçın on yedi yaşına kadar yaşadı.':''));
   if(s.f.child)L.push(s.f.trust?'Ada sana hâlâ her şeyi anlatıyor; en çok da anlatmasına gerek olmayanları.':s.f.inter?'Ada\'yla aranızda hep ince bir sorgu odası camı kaldı; ikiniz de yıllardır onu silmeye çalışıyorsunuz.':'Ada bir şey anlatırken hâlâ senin zaten bilip bilmediğini anlamaya çalışıyor. Sen hâlâ belli etmiyorsun.');
   L.push(s.f.late?'Cem Tan\'ın iki yılını geri veremedin. Her yıl Zeynep\'ten bir kart geliyor; tek kelime yok, sadece imza.':'Leyla Tan davası ders kitaplarına "davayı açtıran şüpheli" örneği olarak girdi.');

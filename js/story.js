@@ -7,7 +7,7 @@ const CAST={
  murat:{name:'Başkomiser Murat',o:{skin:2,hair:'erkek',hc:5,eye:0,cloth:'#2b3a3c',acc:{mustache:1,old:1,thick:1}},v:{p:.55,r:.95}},
  selim:{name:'Selim Ergün',o:{skin:1,hair:'erkek',hc:0,eye:0,cloth:'#2c4f7c',acc:{stubble:1}},v:{p:.72,r:1.08}},
  deniz:{name:'Deniz',o:{skin:2,hair:'erkek',hc:'#5a3a22',eye:2,cloth:'#4e6b3a',acc:{beard:1}},v:{p:.72,r:.94}},
- kaan:{name:'Kaan',o:{skin:2,hair:'kivircik',hc:'#1b1412',eye:0,cloth:'#3a2a24',acc:{stubble:1}},v:{p:.82,r:1.1}},
+ kaan:{name:'Alen',o:{skin:2,hair:'kivircik',hc:'#1b1412',eye:0,cloth:'#3a2a24',acc:{stubble:1}},v:{p:.82,r:1.1}},
  meltem:{name:'Meltem Tan',o:{skin:1,hair:'uzun',hc:'#7a3a22',eye:2,cloth:'#1b1b1b',acc:{lips:'#c0392b',lashes:1,earrings:'#e9efe8',blush:1}},v:{p:1.22,r:1.03}},
  cem:{name:'Cem Tan',o:{skin:2,hair:'kel',hc:'#4a3e36',eye:0,cloth:'#4a4f52',acc:{stubble:1,old:1}},v:{p:.5,r:.9}},
  bora:{name:'Bora',o:{skin:1,hair:'erkek',hc:'#3b2418',eye:3,cloth:'#d8b26e',acc:{glasses:'#1b1412'}},v:{p:.95,r:1.15}},
@@ -139,14 +139,14 @@ c2a:{ch:'Bölüm 2 · İki numara',age:27,bg:'garden',beats:()=>[
  {bg:'city'},
  ['n',`On gün sonra ${job()==='emniyet'?'Tarlabaşı\'nda bir olay yeri şeridinin önünde':job()==='klinik'?'bir panelin çıkışında':'verdiğin bir seminerin sonunda'} biri yanına geliyor.`],
  ['kaan','Siz de fark ettiniz, değil mi? Kurbanın ayakkabıları ters giydirilmişti.'],
- ['n','Adı Kaan, araştırmacı gazeteci. Seninle aynı şeyleri görüyor ve bunu saklamıyor. Kartının arkasına bir saat ve bir meyhane adı yazmış.'],
+ ['n','Adı Alen, araştırmacı gazeteci. Seninle aynı şeyleri görüyor ve bunu saklamıyor. Kartının arkasına bir saat ve bir meyhane adı yazmış.'],
  ['n','Çantanda iki numara var. İstanbul önünde. Nereye yürüyeceğine sen karar ver.']],
  c:()=>[{t:'Şehre çık',go:'w_meet',pri:1}]},
 
-w_meet:{world:'meet',ch:'Bölüm 2 · İstanbul',age:27,goal:'Kuzguncuk\'ta Deniz\'i, Karaköy\'de Kaan\'ı bul. Ya da evine dön.'},
+w_meet:{world:'meet',ch:'Bölüm 2 · İstanbul',age:27,goal:'Kuzguncuk\'ta Deniz\'i, Karaköy\'de Alen\'i bul. Ya da evine dön.'},
 
 c2k:{ch:'Bölüm 2 · Karaköy',age:27,bg:'cafe',beats:()=>[
- ['n','Karaköy\'de, denizin kokusunun rakıya karıştığı bir masa. Kaan erken gelmiş.'],
+ ['n','Karaköy\'de, denizin kokusunun rakıya karıştığı bir masa. Alen erken gelmiş.'],
  ['kaan','Bu sabah Ankara\'dan döndüm. Bakanlıkta bir dosyanın peşindeydim. Sen? Bugün kimin yalanını yakaladın?'],
  ['n','İlk buluşma da bir sorgu odasıdır; sadece ışıklar daha güzeldir. Üç ayrıntı seç.'],
  {obs:{taps:3,reveal:1,who:'kaan',x:()=>`{bilet|Ceketinin iç cebinden bir biniş kartının köşesi görünüyor; üstünde ADB–İzmir yazıyor.} Yüzünde {bronz|ekim ortasında taze bir güneş yanığı} var. {sarap|Şarabı değil, rakıyı seçiyor.}
@@ -181,17 +181,17 @@ c2n:{ch:'Bölüm 2 · Kendi odan',age:27,bg:'home',beats:()=>[
 
 c3:{route:()=>s.partner==='kaan'?'c3k':s.partner==='deniz'?'c3d':'c3n'},
 c3k:{ch:'Bölüm 3 · Söz',age:29,bg:'home',beats:()=>[
- ['n','İki yıl geçiyor. Kaan\'la hayat, hep yarım bırakılmış bir cümle gibi: hızlı, heyecanlı, asla sıkıcı değil.'],
+ ['n','İki yıl geçiyor. Alen\'le hayat, hep yarım bırakılmış bir cümle gibi: hızlı, heyecanlı, asla sıkıcı değil.'],
  ['n',`Bir gece onun masasında not defterini açık buluyorsun. Bir sayfanın kenarında, geçen hafta ona anlattığın bir ayrıntı: ${job()==='emniyet'?'bir cinayet dosyasındaki kayıp küpe':job()==='klinik'?'bir danışanının adı değil ama hikâyesi':'Emniyet\'in sana danıştığı bir dosyanın tarihi'}.`],
  ['n','Yanında küçük bir not: "Kaynak: H."'],
  {bg:'ferry'},
- ['n','O hafta sonu, Kadıköy vapurunda, yağmurun altında, Kaan elinde bir yüzükle diz çöküyor.'],
+ ['n','O hafta sonu, Kadıköy vapurunda, yağmurun altında, Alen elinde bir yüzükle diz çöküyor.'],
  ['kaan','Seninle her şeyi fark eden biri olmak istiyorum. Ama en çok seni.']],
  c:()=>[
  {t:'Evet de. Defteri unut.',d:{bag:1},f:()=>{s.f.married=1;s.f.kaanRisk=1},go:'c4'},
  {t:'Önce defteri sor.',go:'c3k2'}]},
 c3k2:{ch:'Bölüm 3 · Söz',age:29,bg:'ferry',beats:()=>[
- ['me','"Kaynak: H." kim, Kaan?'],
+ ['me','"Kaynak: H." kim, Alen?'],
  ['n','Yüzük kutusu hâlâ elinde. Uzun bir sessizlik.'],
  ['kaan','Sen. Not alırım, alışkanlık. Hiçbir zaman yazmadım, yazmayacağım da. Söz.'],
  ['n','Doğru söylüyor gibi. Ama "gibi" kelimesinin ağırlığını herkesten iyi bilirsin.']],
@@ -229,11 +229,11 @@ c4p:{ch:'Bölüm 4 · Ada',age:31,bg:'home',beats:()=>[
  {t:'"Evet. Şimdi."',d:{bag:2,huzur:-1,kariyer:-1},f:()=>s.f.child=1,go:'c5',r:s.partner==='deniz'?[
   ['n','Ada bir martta doğuyor. Deniz gece kalkıyor, sen gündüz uyuyamıyorsun. İlk altı ay kimse kimseyi okuyamıyor.'],
   ['n','Bir gece Ada küçük eliyle parmağını tutuyor ve hayatında ilk kez bir şeyi çözmek istemiyorsun. Sadece orada olmak istiyorsun.']]:[
-  ['n','Ada bir martta doğuyor. Kaan o hafta Diyarbakır\'da bir haberin peşinde; doğuma dört saat geç yetişiyor, elinde ıslak bir buket.'],
+  ['n','Ada bir martta doğuyor. Alen o hafta Diyarbakır\'da bir haberin peşinde; doğuma dört saat geç yetişiyor, elinde ıslak bir buket.'],
   ['kaan','Ona bak. Senin gibi bakıyor. Her şeye.'],
   ['n','Sonraki yıl kızını çok seviyor, az orada oluyor. Sen ikisini de not ediyorsun.']]},
  {t:'"Şimdi değil. Önce işim."',d:{kariyer:1,bag:-1},f:()=>s.f.later=1,go:'c5',r:[[s.partner,'Şimdi değil, asla değil demek değil.'],['n','O akşam işten geç dönüyorsun; masada senin için bırakılmış bir tabak.']]},
- {t:'"Hiç istemiyorum."',d:{bag:-1},f:()=>s.f.noChild=1,go:'c5',r:s.partner==='deniz'?[['deniz','Tamam. Ben bir çocuğu değil, seni seçtim.'],['n','Bunun ne kadar doğru olduğunu yıllar gösterecek.']]:[['n','Kaan\'ın yüzünden bir rahatlama geçiyor, sonra bir gölge. Rahatlamayı anlıyorsun. Gölgeyi henüz değil.']]}]},
+ {t:'"Hiç istemiyorum."',d:{bag:-1},f:()=>s.f.noChild=1,go:'c5',r:s.partner==='deniz'?[['deniz','Tamam. Ben bir çocuğu değil, seni seçtim.'],['n','Bunun ne kadar doğru olduğunu yıllar gösterecek.']]:[['n','Alen\'in yüzünden bir rahatlama geçiyor, sonra bir gölge. Rahatlamayı anlıyorsun. Gölgeyi henüz değil.']]}]},
 c4s:{ch:'Bölüm 4 · Ada',age:31,bg:'hospital',beats:()=>[
  ['n','Otuz bir yaşındasın ve bir hastane koridorunda sosyal hizmetlerin bir dosyasını okuyorsun.'],
  ['n','Üç yaşında bir kız, adı Ada. İki koruyucu aile değiştirmiş. Kimseye gülmüyor.'],
@@ -334,13 +334,13 @@ ev1:{ch:'Ara · Telefon',bg:'home',beats:()=>[
  {t:'Eve git. Dava bekler.',s:'Bir gün kaybedersin.',d:{bag:1},f:()=>{s.days=Math.max(0,s.days-1)},go:'w_case',r:[['ada','Anne… gittin sanmıştım.'],['n','Sabaha karşı ateş düşüyor. Bir gün kaybettin. Neyi kaybetmediğini biliyorsun.']]},
  {t:'Kal. "Ateş düşürücü ver, birazdan gelirim."',d:{bag:-2,huzur:-1},f:()=>s.f.missed=1,go:'w_case',r:[['n','"Birazdan" sabaha karşı dört oluyor. Ada uyumuş, senin hırkana sarılı.'],['n','Dosyada bir satır daha okudun. Ada\'nın gecesinden bir satır eksik.']]}]},
 ev2:{ch:'Ara · Ev',bg:'home',beats:()=>s.partner==='kaan'?[
- ['n','Gece yarısı eve dönüyorsun. Kaan mutfakta, iki kadeh koymuş.'],
+ ['n','Gece yarısı eve dönüyorsun. Alen mutfakta, iki kadeh koymuş.'],
  ['kaan','Bu dava büyük. Bütün şehir konuşuyor. Bana biraz anlatsana. Sadece seni dinlemek için.']]:[
  ['n','Gece yarısı eve dönüyorsun. Deniz yemeği ısıtıp bırakmış, yanına bir not.'],
  ['deniz','"Seni en son ne zaman gün ışığında gördüğümü hatırlamıyorum. Seviyorum. D."']],
  c:()=>s.partner==='kaan'?[
- {t:'Anlat.',d:{bag:1},f:()=>s.f.told=1,go:'w_case',r:[['n','Yalıyı, kadehi, Meltem\'in makyajını anlatıyorsun. Kaan dikkatle dinliyor ve hiçbir şey not etmiyor.'],['n','Not etmediğini fark ediyorsun. Bu seni rahatlatmalıydı.']]},
- {t:'"Anlatamam, Kaan."',d:{bag:-1},go:'w_case',r:[['kaan','Tabii.'],['n','Gece boyunca sırtı sana dönük.']]}]:[
+ {t:'Anlat.',d:{bag:1},f:()=>s.f.told=1,go:'w_case',r:[['n','Yalıyı, kadehi, Meltem\'in makyajını anlatıyorsun. Alen dikkatle dinliyor ve hiçbir şey not etmiyor.'],['n','Not etmediğini fark ediyorsun. Bu seni rahatlatmalıydı.']]},
+ {t:'"Anlatamam, Alen."',d:{bag:-1},go:'w_case',r:[['kaan','Tabii.'],['n','Gece boyunca sırtı sana dönük.']]}]:[
  {t:'Onu uyandır. Konuşun.',d:{bag:1,huzur:1},go:'w_case',r:[['deniz','Gel. Dava yok, dosya yok. Zeytin hasadını anlatayım sana.'],['n','Saat üçe kadar konuşuyorsunuz. Sabah daha net görüyorsun.']]},
  {t:'Notu katla, dosyaya dön.',d:{bag:-1},go:'w_case',r:[['n','Notu dosyanın arasına, kanıtların yanına koyuyorsun.']]}]},
 
@@ -370,12 +370,12 @@ after:{ch:'Leyla Tan dosyası · Kapanış',age:()=>s.f.late?35:33,bg:'city',bea
 
 c6:{route:()=>s.partner==='kaan'?(s.f.married&&s.f.told?'c6k1':s.f.kaanSecret?'c6k2':'c6k3'):s.partner==='deniz'?'c6d':'c6n'},
 c6k1:{ch:'Bölüm 6 · Sızıntı',age:37,bg:'city',beats:()=>[
- ['n','Dava kapandıktan üç hafta sonra Kaan\'ın haberi yayımlanıyor: "Yalıdaki Kız Kardeş." İçinde yalnızca senin bildiğin iki ayrıntı var.'],
+ ['n','Dava kapandıktan üç hafta sonra Alen\'in haberi yayımlanıyor: "Yalıdaki Kız Kardeş." İçinde yalnızca senin bildiğin iki ayrıntı var.'],
  ['kaan','Adını hiç yazmadım. Kimse senden şüphelenmez.'],
  ['me','Ben şüpheleniyorum.']],
  c:()=>[
  {t:'Affet, ama işini ondan ayır.',d:{kariyer:-1},f:()=>s.f.forgave=1,go:'c6b',r:[['n','Bir kural koyuyorsun: evde dava yok. Kural tutuyor; ama bazı akşamlar ikiniz de bir şey söylemek üzereyken susuyorsunuz.']]},
- {t:'Boşan.',d:{huzur:-1,bag:-2,kariyer:1},f:()=>{s.f.divorced=1;s.f.married=0},go:'c6b',r:[['n',`Boşanma sakin geçiyor. ${s.f.child?'Ada hafta sonları babasında kalıyor. ':''}Son gün Kaan defterini sana veriyor. "Kaynak: H." yazan her sayfayı yırtmış.`]]}]},
+ {t:'Boşan.',d:{huzur:-1,bag:-2,kariyer:1},f:()=>{s.f.divorced=1;s.f.married=0},go:'c6b',r:[['n',`Boşanma sakin geçiyor. ${s.f.child?'Ada hafta sonları babasında kalıyor. ':''}Son gün Alen defterini sana veriyor. "Kaynak: H." yazan her sayfayı yırtmış.`]]}]},
 c6k2:{ch:'Bölüm 6 · Elif',age:37,bg:'home',beats:()=>[
  {sfx:'door'},
  ['n','Bir pazar kapıya on iki yaşında bir kız geliyor.'],
@@ -386,7 +386,7 @@ c6k2:{ch:'Bölüm 6 · Elif',age:37,bg:'home',beats:()=>[
  {t:'Kapını aç: "İçeri gel, Elif."',d:{bag:2,huzur:-1},f:()=>s.f.elif=1,go:'c6b',r:[['n','Elif ilk akşam tek kelime etmiyor. Gece mutfakta karşılaşıyorsunuz; sabaha kadar konuşuyorsunuz.'],['elif','Sen insanların aklını okuyormuşsun. Benimkini okuma, tamam mı? Ben anlatırım.']]},
  {t:'"Bunu bana nasıl söylemezsin?"',d:{bag:-2},f:()=>s.f.therapy=1,go:'c6b',r:[['n','O gece çok bağırıyorsunuz. Elif yan odada her şeyi duyuyor.'],['n','Bir yıl çift terapisine gidiyorsunuz. Terapist soruyor: "Siz bunu sekiz yıl önce biliyordunuz, değil mi?" Cevap vermiyorsun.']]}]},
 c6k3:{ch:'Bölüm 6 · Defter',age:37,bg:'home',beats:()=>[
- ['n','Kaan\'la yıllar, sakinleşmiş bir deniz gibi akıyor. Bir yıl dönümünde defterini sana hediye ediyor.'],
+ ['n','Alen\'le yıllar, sakinleşmiş bir deniz gibi akıyor. Bir yıl dönümünde defterini sana hediye ediyor.'],
  ['kaan','İlk sayfaya bak.'],
  ['n','"Kaynak: H. Bütün iyi hikâyelerimin."']],
  c:()=>[{t:'Devam',d:{bag:1},go:'c6b'}]},
