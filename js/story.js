@@ -92,19 +92,19 @@ const MOT=[['sigorta','Sigorta: intihar sayılırsa ödenmeyecekti'],['miras','M
 /* Sahneler. beats: [kim, metin] dizisi; {obs}, {bg}, {sfx} özel adımlar. */
 const SC=(G)=>{const s=G.s,P=G.P,job=()=>s.job,nm=()=>G.name();
 return {
-p1:{ch:'Önsöz',age:26,bg:'city',beats:()=>[
- ['n','Babanın sen küçükken oynattığı bir oyun vardı. Odadan çıkardın, o bir şeyi değiştirirdi. Geri girer, bulurdun.'],
+p1:{ch:'Önsöz',age:29,bg:'city',beats:()=>[
+ ['n','Annenin sen küçükken oynattığı bir oyun vardı. Odadan çıkardın, o bir şeyi değiştirirdi. Geri girer, bulurdun.'],
  ['n','Bir kitabın yeri. Perdenin aralığı. Duvar saatinin bir dakika ileri alınmış yelkovanı.'],
- ['n',`Yirmi altı yaşındasın, ${nm()}. Psikoloji yüksek lisansını yeni bitirdin; tezin, yalanın beden diline dair yanılgılar üzerineydi.`],
+ ['n',`Yirmi dokuz yaşındasın, ${nm()}. Psikoloji doktoranı yeni bitirdin; tezin, yalanın beden diline dair yanılgılar üzerineydi.`],
  ['n','Jüride biri sordu: "Peki siz insanların yalan söylediğini anlayabiliyor musunuz?"'],
  ['me','Hayır. Ama bir şeyin eksik olduğunu anlayabiliyorum.'],
  ['n','O oyunda seni ne kazandırırdı?']],
  c:()=>[
  {t:'Odada neyin değiştiğini hep ilk ben bulurdum.',d:{sezgi:2}},
- {t:'Ben eşyaları değil, babamın yüzünü izlerdim.',d:{bag:2}},
+ {t:'Ben eşyaları değil, annemin yüzünü izlerdim.',d:{bag:2}},
  {t:'Kazanmak için oynardım. Her seferinde.',d:{kariyer:2}}].map(x=>({...x,go:'c1a'}))},
 
-c1a:{ch:'Bölüm 1 · İlk oda',age:26,bg:'room',beats:()=>[
+c1a:{ch:'Bölüm 1 · İlk oda',age:29,bg:'room',beats:()=>[
  ['n','Ekim yağmuru Vatan Caddesi\'ni yıkıyor. Emniyet\'in dördüncü katı, floresan ve eski kahve kokuyor.'],
  ['nermin','Bir tanıdığımın gözlemciye ihtiyacı var. Konuşma. Sadece bak.'],
  ['murat','Selim Ergün. Ortağının matbaası dün gece yandı. İçeride bekçi vardı; yaşıyor ama yanık ünitesinde.'],
@@ -125,14 +125,14 @@ Ellerini masaya koyduğunda {is|tırnaklarının diplerinde grimsi bir kir} gör
   ['nermin','Yanılmak bu işin yarısı. Öteki yarısı, neden yanıldığını bilmek.']]
  ],c:()=>[{t:'Devam',d:s.f.good1?{kariyer:1}:{},go:'c1c'}]},
 
-c1c:{ch:'Bölüm 1 · Üç kapı',age:26,bg:'city',beats:()=>[
+c1c:{ch:'Bölüm 1 · Üç kapı',age:29,bg:'city',beats:()=>[
  ['n','Bir hafta sonra önünde üç kapı var. Hangisini açarsan, öbür ikisi bir daha aynı şekilde açılmayacak.']],
  c:()=>[
  {t:'Emniyet\'e sivil danışman ol.',s:'Gece telefonları, kötü kahve, iyi ve kötü insanlar.',d:{kariyer:2,huzur:-1,sezgi:1},f:()=>s.job='emniyet'},
  {t:'Nişantaşı\'ndaki bir klinikte terapist ol.',s:'Düzenli saatler, derin hikâyeler, kendi koltuğun.',d:{huzur:2,bag:1},f:()=>s.job='klinik'},
- {t:'Nermin Hoca\'nın asistanı olarak üniversitede kal.',s:'Makaleler, öğrenciler, ara sıra Emniyet\'ten bir telefon.',d:{kariyer:1,huzur:1},f:()=>s.job='akademi'}].map(x=>({...x,go:'c2a'}))},
+ {t:'Nermin Hoca\'nın asistanı olarak üniversitede kal.',s:'Makaleler, öğrenciler, ara sıra Emniyet\'ten bir telefon.',d:{kariyer:1,huzur:1},f:()=>s.job='akademi'}].map(x=>({...x,go:'P1'}))},
 
-c2a:{ch:'Bölüm 2 · İki numara',age:27,bg:'garden',beats:()=>[
+c2a:{ch:'Bölüm 2 · İki numara',age:30,bg:'garden',beats:()=>[
  ['n','Ece\'nin düğünü Kuzguncuk\'ta, eski bir bahçede. Masandaki adam peçeteye karşıdaki yalının çizimini yapıyor.'],
  ['deniz','Ben binaları okurum, siz insanları. Benim işim daha kolay. Binalar yalan söylemez, sadece çöker.'],
  ['n','Adı Deniz, restorasyon mimarı. Gece boyunca seni bir kez bile çözmeye çalışmıyor. Bu, garip biçimde, dinlendirici.'],
@@ -143,9 +143,9 @@ c2a:{ch:'Bölüm 2 · İki numara',age:27,bg:'garden',beats:()=>[
  ['n','Çantanda iki numara var. İstanbul önünde. Nereye yürüyeceğine sen karar ver.']],
  c:()=>[{t:'Şehre çık',go:'w_meet',pri:1}]},
 
-w_meet:{world:'meet',ch:'Bölüm 2 · İstanbul',age:27,goal:'Kuzguncuk\'ta Deniz\'i, Karaköy\'de Alen\'i bul. Ya da evine dön.'},
+w_meet:{world:'meet',ch:'Bölüm 2 · İstanbul',age:30,goal:'Kuzguncuk\'ta Deniz\'i, Karaköy\'de Alen\'i bul. Ya da evine dön.'},
 
-c2k:{ch:'Bölüm 2 · Karaköy',age:27,bg:'cafe',beats:()=>[
+c2k:{ch:'Bölüm 2 · Karaköy',age:30,bg:'cafe',beats:()=>[
  ['n','Karaköy\'de, denizin kokusunun rakıya karıştığı bir masa. Alen erken gelmiş.'],
  ['kaan','Bu sabah Ankara\'dan döndüm. Bakanlıkta bir dosyanın peşindeydim. Sen? Bugün kimin yalanını yakaladın?'],
  ['n','İlk buluşma da bir sorgu odasıdır; sadece ışıklar daha güzeldir. Üç ayrıntı seç.'],
@@ -162,7 +162,7 @@ Kadehini kaldırırken {yuzuk|sağ elinin yüzük parmağında ince, açık renk
   ['n','Hiçbir şey söylemiyorsun. Bilgi, söylenmediği sürece güçtür.'],
   ['n','Gece güzel geçiyor. Ama aklının bir köşesinde, üstünde İzmir yazan bir biniş kartı ve bir yüzük izi duruyor.']]}]},
 
-c2d:{ch:'Bölüm 2 · Kirişler',age:27,bg:'garden',beats:()=>[
+c2d:{ch:'Bölüm 2 · Kirişler',age:30,bg:'garden',beats:()=>[
  ['n','Deniz\'in Kuzguncuk\'taki şantiyesi: 1870\'lerden kalma, yana yatmış bir ev. Her kirişi tek tek numaralamış.'],
  ['deniz','Atmıyoruz. Çürüyeni çıkarıp aynı ağaçtan yenisini koyuyoruz. Ev aynı ev kalıyor.'],
  ['n','Akşam annesinden söz ediyor. Sevim Hanım Ayvalık\'ta, yalnız. Son zamanlarda ocağı açık unutuyormuş.'],
@@ -171,7 +171,7 @@ c2d:{ch:'Bölüm 2 · Kirişler',age:27,bg:'garden',beats:()=>[
  {t:'"Belki o gün benim de günüm olur."',d:{bag:1},f:()=>s.f.ayvOpen=1,go:'c3',r:[['deniz','Bunu söylemen yeter. Gerisini kirişler gibi, tek tek koyarız.']]},
  {t:'"Ben bu şehirden çıkamam, Deniz."',d:{kariyer:1},go:'c3',r:[['deniz','Biliyorum. O yüzden sana şimdi söyledim, sonradan değil.'],['n','Ona bu yüzden güvenmeye başlıyorsun.']]}]},
 
-c2n:{ch:'Bölüm 2 · Kendi odan',age:27,bg:'home',beats:()=>[
+c2n:{ch:'Bölüm 2 · Kendi odan',age:30,bg:'home',beats:()=>[
  ['n',`İki yıl boyunca ${job()==='klinik'?'danışanlarla':job()==='emniyet'?'dosyalarla':'makalelerle'} yaşıyorsun. Bir pazar Nermin Hoca kahvesini karıştırıyor.`],
  ['nermin','Herkesi okuyan biri, okunmaktan korkar mı sence?'],
  ['n','Cevap vermiyorsun. Cevap vermediğini ikiniz de fark ediyorsunuz.']],
@@ -180,7 +180,7 @@ c2n:{ch:'Bölüm 2 · Kendi odan',age:27,bg:'home',beats:()=>[
  {t:'"Belki. Ama yalnızlık da bir oda; her köşesini biliyorum."',d:{sezgi:1,huzur:-1},go:'c3'}]},
 
 c3:{route:()=>s.partner==='kaan'?'c3k':s.partner==='deniz'?'c3d':'c3n'},
-c3k:{ch:'Bölüm 3 · Söz',age:29,bg:'home',beats:()=>[
+c3k:{ch:'Bölüm 3 · Söz',age:32,bg:'home',beats:()=>[
  ['n','İki yıl geçiyor. Alen\'le hayat, hep yarım bırakılmış bir cümle gibi: hızlı, heyecanlı, asla sıkıcı değil.'],
  ['n',`Bir gece onun masasında not defterini açık buluyorsun. Bir sayfanın kenarında, geçen hafta ona anlattığın bir ayrıntı: ${job()==='emniyet'?'bir cinayet dosyasındaki kayıp küpe':job()==='klinik'?'bir danışanının adı değil ama hikâyesi':'Emniyet\'in sana danıştığı bir dosyanın tarihi'}.`],
  ['n','Yanında küçük bir not: "Kaynak: H."'],
@@ -188,18 +188,18 @@ c3k:{ch:'Bölüm 3 · Söz',age:29,bg:'home',beats:()=>[
  ['n','O hafta sonu, Kadıköy vapurunda, yağmurun altında, Alen elinde bir yüzükle diz çöküyor.'],
  ['kaan','Seninle her şeyi fark eden biri olmak istiyorum. Ama en çok seni.']],
  c:()=>[
- {t:'Evet de. Defteri unut.',d:{bag:1},f:()=>{s.f.married=1;s.f.kaanRisk=1},go:'c4'},
+ {t:'Evet de. Defteri unut.',d:{bag:1},f:()=>{s.f.married=1;s.f.kaanRisk=1},go:'P2'},
  {t:'Önce defteri sor.',go:'c3k2'}]},
-c3k2:{ch:'Bölüm 3 · Söz',age:29,bg:'ferry',beats:()=>[
+c3k2:{ch:'Bölüm 3 · Söz',age:32,bg:'ferry',beats:()=>[
  ['me','"Kaynak: H." kim, Alen?'],
  ['n','Yüzük kutusu hâlâ elinde. Uzun bir sessizlik.'],
  ['kaan','Sen. Not alırım, alışkanlık. Hiçbir zaman yazmadım, yazmayacağım da. Söz.'],
  ['n','Doğru söylüyor gibi. Ama "gibi" kelimesinin ağırlığını herkesten iyi bilirsin.']],
  c:()=>[
- {t:'"Evet."',d:{bag:1},f:()=>{s.f.married=1;s.f.kaanPromise=1},go:'c4'},
- {t:'"Henüz değil. Ama gitmiyorum."',d:{huzur:1,bag:-1},go:'c4',r:[['kaan','Henüz değil, hayır demek değildir. Gazeteciler bunu bilir.'],['n','Yüzük bir çekmecede, ikinizin de bildiği bir yerde bekliyor.']]}]},
+ {t:'"Evet."',d:{bag:1},f:()=>{s.f.married=1;s.f.kaanPromise=1},go:'P2'},
+ {t:'"Henüz değil. Ama gitmiyorum."',d:{huzur:1,bag:-1},go:'P2',r:[['kaan','Henüz değil, hayır demek değildir. Gazeteciler bunu bilir.'],['n','Yüzük bir çekmecede, ikinizin de bildiği bir yerde bekliyor.']]}]},
 
-c3d:{ch:'Bölüm 3 · Söz',age:29,bg:'olive',beats:()=>[
+c3d:{ch:'Bölüm 3 · Söz',age:32,bg:'olive',beats:()=>[
  ['n','Deniz\'le iki yıl, ağır ve sağlam bir tahta gibi geçiyor. Bir bayramda Ayvalık\'tasınız.'],
  ['sevim','Gülten? Ne zaman geldin kızım?'],
  ['n','Gülten, otuz yıl önce ölen kız kardeşi. Deniz düzeltmek için ağzını açıyor; sen eline dokunuyorsun.'],
@@ -207,43 +207,46 @@ c3d:{ch:'Bölüm 3 · Söz',age:29,bg:'olive',beats:()=>[
  ['n','O akşam zeytinliğin içinde Deniz bir yüzük çıkarıyor.'],
  ['deniz','Bunu yarın soracaktım. Ama bugün sana yeniden âşık oldum.']],
  c:()=>[
- {t:'"Evet."',d:{bag:2},f:()=>s.f.married=1,go:'c4'},
- {t:'"Evlenmeden de bir hayat kurabiliriz."',go:'c4',r:[['deniz','O zaman bunu ben taşırım. Fikrini değiştirirsen burada.'],['n','Yüzüğü kendi serçe parmağına takıyor. Hiç çıkarmıyor.']]},
- {t:'"Hayır. Bu hayatı istemiyorum."',d:{bag:-2,huzur:-1},f:()=>s.partner=null,go:'c4',r:[['n','Deniz yüzüğü cebine koyuyor ve kızgın değil. Bu daha da zor.'],['n','İstanbul\'a ayrı otobüslerle dönüyorsunuz. Bir yıl sonra Ayvalık\'a taşındığını duyuyorsun.']]}]},
+ {t:'"Evet."',d:{bag:2},f:()=>s.f.married=1,go:'P2'},
+ {t:'"Evlenmeden de bir hayat kurabiliriz."',go:'P2',r:[['deniz','O zaman bunu ben taşırım. Fikrini değiştirirsen burada.'],['n','Yüzüğü kendi serçe parmağına takıyor. Hiç çıkarmıyor.']]},
+ {t:'"Hayır. Bu hayatı istemiyorum."',d:{bag:-2,huzur:-1},f:()=>s.partner=null,go:'P2',r:[['n','Deniz yüzüğü cebine koyuyor ve kızgın değil. Bu daha da zor.'],['n','İstanbul\'a ayrı otobüslerle dönüyorsunuz. Bir yıl sonra Ayvalık\'a taşındığını duyuyorsun.']]}]},
 
-c3n:{ch:'Bölüm 3 · Kendi odan',age:29,bg:'cafe',beats:()=>[
- ['n','Yirmi dokuz yaşındasın. Nermin Hoca bir akşam yeğenini "tesadüfen" yemeğe çağırıyor.'],
+c3n:{ch:'Bölüm 3 · Kendi odan',age:32,bg:'cafe',beats:()=>[
+ ['n','Otuz iki yaşındasın. Nermin Hoca bir akşam yeğenini "tesadüfen" yemeğe çağırıyor.'],
  ['emre','Ben Emre. Çocuk doktoruyum. Teyzem sizin insanların aklını okuduğunuzu söyledi; o yüzden hiçbir şey düşünmemeye çalışıyorum.'],
  ['n','İki kez buluşuyorsunuz. İkincisinde Emre ciddileşiyor.'],
  ['emre','Sen hep bir adım öndesin. Bu yorucu mu, yoksa yalnız mı?']],
  c:()=>[
- {t:'"Yalnız. Ama ben seçtim."',d:{huzur:1},go:'c4'},
- {t:'"Belki biraz yavaşlamayı denerim."',d:{bag:1},go:'c4',r:[['n','Emre\'yle bir yıl sürüyor: güzel, hafif, iz bırakmadan. Ayrılırken birbirinize teşekkür ediyorsunuz.'],['n','Bazı insanlar bir hayat değil, bir mevsim olur.']]}]},
+ {t:'"Yalnız. Ama ben seçtim."',d:{huzur:1},go:'P2'},
+ {t:'"Belki biraz yavaşlamayı denerim."',d:{bag:1},go:'P2',r:[['n','Emre\'yle bir yıl sürüyor: güzel, hafif, iz bırakmadan. Ayrılırken birbirinize teşekkür ediyorsunuz.'],['n','Bazı insanlar bir hayat değil, bir mevsim olur.']]}]},
 
 c4:{route:()=>s.partner?'c4p':'c4s'},
-c4p:{ch:'Bölüm 4 · Ada',age:31,bg:'home',beats:()=>[
- ['n',`Otuz bir yaşındasın. Bir sabah ${P()} kahveni uzatırken soruyor.`],
+c4p:{ch:'Bölüm 4 · Ada',age:34,bg:'home',beats:()=>[
+ ['n',`Otuz dört yaşındasın. Bir sabah ${P()} kahveni uzatırken soruyor.`],
  [s.partner,'Bir çocuk… düşünüyor musun hiç?'],
  ['n','Sorunun içinde yıllardır sakladığı bir umut var. Bunu duymak için sezgiye gerek yok.']],
  c:()=>[
- {t:'"Evet. Şimdi."',d:{bag:2,huzur:-1,kariyer:-1},f:()=>s.f.child=1,go:'c5',r:s.partner==='deniz'?[
+ {t:'"Evet. Şimdi."',d:{bag:2,huzur:-1,kariyer:-1},f:()=>s.f.child=1,go:'P3',r:s.partner==='deniz'?[
+  {ask:{q:'Bir kızınız olacak. Adını ne koyuyorsunuz?',store:'child',def:'Ada',ph:'Ada'}},
   ['n','Ada bir martta doğuyor. Deniz gece kalkıyor, sen gündüz uyuyamıyorsun. İlk altı ay kimse kimseyi okuyamıyor.'],
   ['n','Bir gece Ada küçük eliyle parmağını tutuyor ve hayatında ilk kez bir şeyi çözmek istemiyorsun. Sadece orada olmak istiyorsun.']]:[
+  {ask:{q:'Bir kızınız olacak. Adını ne koyuyorsunuz?',store:'child',def:'Ada',ph:'Ada'}},
   ['n','Ada bir martta doğuyor. Alen o hafta Diyarbakır\'da bir haberin peşinde; doğuma dört saat geç yetişiyor, elinde ıslak bir buket.'],
   ['kaan','Ona bak. Senin gibi bakıyor. Her şeye.'],
   ['n','Sonraki yıl kızını çok seviyor, az orada oluyor. Sen ikisini de not ediyorsun.']]},
- {t:'"Şimdi değil. Önce işim."',d:{kariyer:1,bag:-1},f:()=>s.f.later=1,go:'c5',r:[[s.partner,'Şimdi değil, asla değil demek değil.'],['n','O akşam işten geç dönüyorsun; masada senin için bırakılmış bir tabak.']]},
- {t:'"Hiç istemiyorum."',d:{bag:-1},f:()=>s.f.noChild=1,go:'c5',r:s.partner==='deniz'?[['deniz','Tamam. Ben bir çocuğu değil, seni seçtim.'],['n','Bunun ne kadar doğru olduğunu yıllar gösterecek.']]:[['n','Alen\'in yüzünden bir rahatlama geçiyor, sonra bir gölge. Rahatlamayı anlıyorsun. Gölgeyi henüz değil.']]}]},
-c4s:{ch:'Bölüm 4 · Ada',age:31,bg:'hospital',beats:()=>[
- ['n','Otuz bir yaşındasın ve bir hastane koridorunda sosyal hizmetlerin bir dosyasını okuyorsun.'],
+ {t:'"Şimdi değil. Önce işim."',d:{kariyer:1,bag:-1},f:()=>s.f.later=1,go:'P3',r:[[s.partner,'Şimdi değil, asla değil demek değil.'],['n','O akşam işten geç dönüyorsun; masada senin için bırakılmış bir tabak.']]},
+ {t:'"Hiç istemiyorum."',d:{bag:-1},f:()=>s.f.noChild=1,go:'P3',r:s.partner==='deniz'?[['deniz','Tamam. Ben bir çocuğu değil, seni seçtim.'],['n','Bunun ne kadar doğru olduğunu yıllar gösterecek.']]:[['n','Alen\'in yüzünden bir rahatlama geçiyor, sonra bir gölge. Rahatlamayı anlıyorsun. Gölgeyi henüz değil.']]}]},
+c4s:{ch:'Bölüm 4 · Ada',age:34,bg:'hospital',beats:()=>[
+ ['n','Otuz dört yaşındasın ve bir hastane koridorunda sosyal hizmetlerin bir dosyasını okuyorsun.'],
  ['n','Üç yaşında bir kız, adı Ada. İki koruyucu aile değiştirmiş. Kimseye gülmüyor.'],
  ['n','Fotoğrafta Ada objektife değil, fotoğrafı çekenin ellerine bakıyor. Bu bakışı tanıyorsun.']],
  c:()=>[
- {t:'Başvur. Tek başına da bir ev olur.',d:{bag:3,huzur:-1},f:()=>{s.f.child=1;s.f.adopt=1},go:'c5',r:[
+ {t:'Başvur. Tek başına da bir ev olur.',d:{bag:3,huzur:-1},f:()=>{s.f.child=1;s.f.adopt=1},go:'P3',r:[
+  {ask:{q:'Evlat edinme belgesine yeni bir ad yazabilirsin. Kızın ne adla büyüyecek? (Ada da kalabilir.)',store:'child',def:'Ada',ph:'Ada'}},
   ['n','Süreç on dört ay sürüyor. Ada ilk ay hiç konuşmuyor.'],['ada','Abla… su verir misin?'],['n','Sekizinci ay ilk kez "anne" diyor. O gün mutfakta, kimse görmeden ağlıyorsun.']]},
- {t:'Dosyayı kapat. Hayatım böyle de tam.',d:{huzur:1},f:()=>s.f.noChild=1,go:'c5'}]},
+ {t:'Dosyayı kapat. Hayatım böyle de tam.',d:{huzur:1},f:()=>s.f.noChild=1,go:'P3'}]},
 
-c5:{ch:'Bölüm 5 · Yalıdaki ölüm',age:33,bg:'yali',beats:()=>[
+c5:{ch:'Bölüm 5 · Yalıdaki ölüm',age:36,bg:'yali',beats:()=>[
  {sfx:'phone'},
  ['n','Telefon gece 02:10\'da çalıyor.'],
  ['murat','Yeniköy\'de bir yalı. Leyla Tan, kırk bir yaşında, Karaköy\'de galerisi var. Terasından düşmüş.'],
@@ -257,12 +260,12 @@ c5:{ch:'Bölüm 5 · Yalıdaki ölüm',age:33,bg:'yali',beats:()=>[
  {t:'Davayı al.',s:'Dört günün olacak. Evden uzak dört gün.',f:()=>{s.f.taken=1;s.days=4},go:'ci'},
  {t:'Reddet. Bu sefer değil.',d:{huzur:1},go:'c5d'}]},
 
-c5d:{ch:'Bölüm 5 · Sessiz yıllar',age:35,bg:'home',beats:()=>[
+c5d:{ch:'Bölüm 5 · Sessiz yıllar',age:38,bg:'home',beats:()=>[
  ['murat','Anlıyorum.'],
  ['n','Bir hafta sonra dava kapanmıyor, biçim değiştiriyor: Meltem Hanım\'ın ısrarıyla savcılık eski eş Cem Tan\'ı tutukluyor.'],
  ['n',`İki yıl geçiyor. ${s.f.child?'Ada\'nın gösterisinde en önde oturuyorsun. ':''}Huzurlu yıllar. Huzur bazen bir halı gibidir; altına neyin süpürüldüğünü sormazsın.`],
  {sfx:'door'},
- ['n','Otuz beş yaşındasın. Bir sabah kapında on dokuz yaşında bir kız. Elinde bir dosya.'],
+ ['n','Otuz sekiz yaşındasın. Bir sabah kapında on dokuz yaşında bir kız. Elinde bir dosya.'],
  ['zeynep','Ben Zeynep. Cem Tan\'ın kızı. Babam yapmadı.'],
  ['zeynep','Murat Bey dedi ki, siz o gün gelseydiniz, Meltem teyzemin yüzüne bir kez baksaydınız…']],
  c:()=>[
@@ -271,7 +274,7 @@ c5d:{ch:'Bölüm 5 · Sessiz yıllar',age:35,bg:'home',beats:()=>[
   ['n','Kapıyı kapatıyorsun. Üç gece uyuyamıyorsun.'],
   ['n','Dördüncü sabah Zeynep\'in bıraktığı numarayı arıyorsun. Bazı davalardan çıkılmaz; sadece içlerine geç girilir.']]}]},
 
-ci:{ch:'Leyla Tan dosyası',age:()=>s.f.late?35:33,bg:'office',beats:()=>s.f.late?[
+ci:{ch:'Leyla Tan dosyası',age:()=>s.f.late?38:36,bg:'office',beats:()=>s.f.late?[
  ['n','Dava iki yılda soğumuş. Yalı satılmış ve restore edilmiş. Bekçi Nail Efendi geçen kış ölmüş. Cem Silivri\'de.'],
  ['murat','Resmi değil. Emekliliğime aylar var. Yanlış birini içeride tutuyorsak bunu ben de bilmek istiyorum. Üç günün var.'],
  ['n','Şehirde dolaş. Gittiğin her yer bir gün sürer. Gördüklerin defterine geçer, ama hepsi önemli değildir.'],
@@ -360,23 +363,23 @@ win:{ch:'Leyla Tan dosyası · Son',bg:()=>s.f.late?'home':'yali',beats:()=>[
   ['me','23:42. 01:18. Kadıköy\'den hiç çıkmadın, değil mi?'],
   ['n','Meltem kâğıda bakıyor, sonra sana. Bir insanın hikâyesinin bir saniyede çöktüğünü görüyorsun. Binalar gibi.'],
   ['murat','Meltem Tan, Leyla Tan\'ın ölümüyle ilgili gözaltına alınıyorsunuz.']]}]},
-after:{ch:'Leyla Tan dosyası · Kapanış',age:()=>s.f.late?35:33,bg:'city',beats:()=>[
+after:{ch:'Leyla Tan dosyası · Kapanış',age:()=>s.f.late?38:36,bg:'city',beats:()=>[
  ['n','Dava kapandı. Meltem Tan kasten öldürme ve delil karartmaktan yargılanacak.'],
  ...(s.f.late?[['zeynep','…'],['n','Cem Tan iki yılın ardından Silivri\'den çıkıyor. Zeynep sana teşekkür etmiyor, sadece sarılıyor. Bazı borçlar ödenmez, sadece kabul edilir.']]:[['n','Cem Tan hiç tutuklanmadan dosyadan çıkıyor. Bir hafta sonra sana bir kutu lokum gönderiyor; içinde not yok.']]),
  ...(s.wrong?[['n','Ama o hafta yanlış birini işaret ettin. Bunun bedeli, kimsenin görmediği bir yerde hâlâ ödeniyor.']]:[]),
  ['murat','Bunu taşı. Bırakmanın ne demek olduğunu hatırlatır.'],
  ['n','Murat çakmağını avucuna bırakıyor.']],
- c:()=>[{t:'Devam',d:{kariyer:2,sezgi:1},go:'c6'}]},
+ c:()=>[{t:'Devam',d:{kariyer:2,sezgi:1},go:'P4'}]},
 
 c6:{route:()=>s.partner==='kaan'?(s.f.married&&s.f.told?'c6k1':s.f.kaanSecret?'c6k2':'c6k3'):s.partner==='deniz'?'c6d':'c6n'},
-c6k1:{ch:'Bölüm 6 · Sızıntı',age:37,bg:'city',beats:()=>[
+c6k1:{ch:'Bölüm 6 · Sızıntı',age:40,bg:'city',beats:()=>[
  ['n','Dava kapandıktan üç hafta sonra Alen\'in haberi yayımlanıyor: "Yalıdaki Kız Kardeş." İçinde yalnızca senin bildiğin iki ayrıntı var.'],
  ['kaan','Adını hiç yazmadım. Kimse senden şüphelenmez.'],
  ['me','Ben şüpheleniyorum.']],
  c:()=>[
  {t:'Affet, ama işini ondan ayır.',d:{kariyer:-1},f:()=>s.f.forgave=1,go:'c6b',r:[['n','Bir kural koyuyorsun: evde dava yok. Kural tutuyor; ama bazı akşamlar ikiniz de bir şey söylemek üzereyken susuyorsunuz.']]},
  {t:'Boşan.',d:{huzur:-1,bag:-2,kariyer:1},f:()=>{s.f.divorced=1;s.f.married=0},go:'c6b',r:[['n',`Boşanma sakin geçiyor. ${s.f.child?'Ada hafta sonları babasında kalıyor. ':''}Son gün Alen defterini sana veriyor. "Kaynak: H." yazan her sayfayı yırtmış.`]]}]},
-c6k2:{ch:'Bölüm 6 · Elif',age:37,bg:'home',beats:()=>[
+c6k2:{ch:'Bölüm 6 · Elif',age:40,bg:'home',beats:()=>[
  {sfx:'door'},
  ['n','Bir pazar kapıya on iki yaşında bir kız geliyor.'],
  ['elif','Merhaba. Ben Elif. Babam burada mı oturuyor?'],
@@ -385,12 +388,12 @@ c6k2:{ch:'Bölüm 6 · Elif',age:37,bg:'home',beats:()=>[
  c:()=>[
  {t:'Kapını aç: "İçeri gel, Elif."',d:{bag:2,huzur:-1},f:()=>s.f.elif=1,go:'c6b',r:[['n','Elif ilk akşam tek kelime etmiyor. Gece mutfakta karşılaşıyorsunuz; sabaha kadar konuşuyorsunuz.'],['elif','Sen insanların aklını okuyormuşsun. Benimkini okuma, tamam mı? Ben anlatırım.']]},
  {t:'"Bunu bana nasıl söylemezsin?"',d:{bag:-2},f:()=>s.f.therapy=1,go:'c6b',r:[['n','O gece çok bağırıyorsunuz. Elif yan odada her şeyi duyuyor.'],['n','Bir yıl çift terapisine gidiyorsunuz. Terapist soruyor: "Siz bunu sekiz yıl önce biliyordunuz, değil mi?" Cevap vermiyorsun.']]}]},
-c6k3:{ch:'Bölüm 6 · Defter',age:37,bg:'home',beats:()=>[
+c6k3:{ch:'Bölüm 6 · Defter',age:40,bg:'home',beats:()=>[
  ['n','Alen\'le yıllar, sakinleşmiş bir deniz gibi akıyor. Bir yıl dönümünde defterini sana hediye ediyor.'],
  ['kaan','İlk sayfaya bak.'],
  ['n','"Kaynak: H. Bütün iyi hikâyelerimin."']],
  c:()=>[{t:'Devam',d:{bag:1},go:'c6b'}]},
-c6d:{ch:'Bölüm 6 · Ayvalık',age:37,bg:'olive',beats:()=>[
+c6d:{ch:'Bölüm 6 · Ayvalık',age:40,bg:'olive',beats:()=>[
  ['n','Sevim Hanım artık Deniz\'i de tanımıyor. Kapıyı açık bırakıp zeytinliğe yürümüş, gece yarısı bulmuşlar.'],
  ['n','Deniz bir akşam masaya bir kat planı koyuyor: Ayvalık\'taki ev, yeniden çizilmiş. Bir odası sana ayrılmış, penceresi denize bakıyor.'],
  ['deniz','Gelir misin?']],
@@ -398,22 +401,22 @@ c6d:{ch:'Bölüm 6 · Ayvalık',age:37,bg:'olive',beats:()=>[
  {t:'"Gidelim."',d:{huzur:2,kariyer:-2},f:()=>s.f.ayv=1,go:'c6b',r:[['sevim','Günaydın Gülten.'],['me','Günaydın abla.'],['n','Her sabah. Danışanların az ama hikâyeleri uzun.']]},
  {t:'"Sen git. Hafta sonları gelirim."',d:{bag:-2},f:()=>s.f.dist=1,go:'c6b',r:[['n','Cuma akşamları otobüs, pazar geceleri dönüş. Bir cuma Deniz durakta değil; Sevim Hanım\'ı hastaneye götürmüş.'],['n','O gece durakta, bir köprünün ne kadar uzun olabileceğini düşünüyorsun.']]},
  {t:'"Annen bizimle İstanbul\'a gelsin."',d:{bag:1,huzur:-1},f:()=>s.f.sevim=1,go:'c6b',r:[['n','Sevim Hanım salonun pencere kenarına yerleşiyor. Seni Gülten sanıyor ve sen bunu hiç düzeltmiyorsun.']]}]},
-c6n:{ch:'Bölüm 6 · Çakmak',age:37,bg:'office',beats:()=>[
+c6n:{ch:'Bölüm 6 · Çakmak',age:40,bg:'office',beats:()=>[
  ['n','Murat emekli oluyor. Veda yemeğinde, herkes gittikten sonra yanına oturuyor.'],
  ['murat','Seni Davranış Analizi Birimi\'nin başına önerdim. Kabul etmezsen kimse kızmaz. Ben hariç.']],
  c:()=>[
  {t:'Kabul et.',d:{kariyer:2,huzur:-1},f:()=>s.f.unit=1,go:'c6b'},
  {t:'"Artık kendi hayatım, Murat."',d:{huzur:2},go:'c6b'}]},
-c6b:{route:()=>s.f.later&&!s.f.child?'c6c':'c7'},
-c6c:{ch:'Bölüm 6 · Geç gelen soru',age:38,bg:'home',beats:()=>[
- ['n','Otuz sekiz yaşındasın.'],
+c6b:{route:()=>s.f.later&&!s.f.child?'c6c':'P5'},
+c6c:{ch:'Bölüm 6 · Geç gelen soru',age:41,bg:'home',beats:()=>[
+ ['n','Kırk bir yaşındasın.'],
  s.partner&&!s.f.divorced?[s.partner,'Hâlâ istiyor musun?']:['n','Bir gece, kimse sormadan, soruyu kendine soruyorsun: hâlâ istiyor musun?']],
  c:()=>[
- {t:'"Evet."',d:{bag:2,huzur:-1},f:()=>{s.f.child=1;s.f.lateChild=1},go:'c7',r:[['n','Zor bir hamilelik. Ada bir kasım sabahı doğuyor, yedi hafta erken, avuç içi kadar.'],['n','Kuvözün camına parmağını dayıyorsun; o da minicik elini camın öbür yüzüne dayıyor.']]},
- {t:'"Hayır. Artık değil."',d:{huzur:1},f:()=>s.f.noChild=1,go:'c7'}]},
+ {t:'"Evet."',d:{bag:2,huzur:-1},f:()=>{s.f.child=1;s.f.lateChild=1},go:'P5',r:[{ask:{q:'Kırk bir yaşında bir kızın oluyor. Adını ne koyuyorsun?',store:'child',def:'Ada',ph:'Ada'}},['n','Zor bir hamilelik. Ada bir kasım sabahı doğuyor, yedi hafta erken, avuç içi kadar.'],['n','Kuvözün camına parmağını dayıyorsun; o da minicik elini camın öbür yüzüne dayıyor.']]},
+ {t:'"Hayır. Artık değil."',d:{huzur:1},f:()=>s.f.noChild=1,go:'P5'}]},
 
 c7:{route:()=>s.f.child?'c7a':'c7n'},
-c7a:{ch:'Bölüm 7 · Kütüphane',age:()=>s.f.lateChild?52:45,bg:'home',beats:()=>[
+c7a:{ch:'Bölüm 7 · Kütüphane',age:()=>s.f.lateChild?55:48,bg:'home',beats:()=>[
  {sfx:'door'},
  ['n','Cumartesi gecesi, 00:40. Ada on dört yaşında ve anahtarı kilitte yavaşça çeviriyor.'],
  ['ada','Kütüphanedeydim. Sonra Defne\'lerde ders çalıştık. Sorma, tamam mı?'],
@@ -423,28 +426,29 @@ c7a:{ch:'Bölüm 7 · Kütüphane',age:()=>s.f.lateChild?52:45,bg:'home',beats:(
 Çantasının ağzından {kitap|bir kütüphane kitabı görünüyor; iade tarihi geçen ay geçmiş}. {tel2|Telefonu %3'te.} {gulum|Her zamankinden fazla gülümsüyor.} {ayakk|Beyaz ayakkabıları tozlu.}`}},
  ['n','Biliyorsun. Ada bildiğini bilmiyor. Henüz. Bu sorgu odası değil; ama sen hâlâ sensin.']],
  c:()=>[
- {t:'Kanıtları tek tek say.',d:{bag:-2,sezgi:1},f:()=>s.f.inter=1,go:'end',r:[['me','Bileklik. İadesi geçmiş kitap. Çınlayan kulaklar. Konserdeydin.'],['ada','Sen benim annem misin, dedektifim mi?'],['n','O gece kazandığın tek şey, haklı olmak.']]},
- {t:'Sadece sor: "Konser nasıldı?"',d:{bag:2},f:()=>s.f.trust=1,go:'end',r:[['ada','Ne? Sen… nasıl…'],['ada','Tamam. Özür dilerim. Ama anne, en sonda öyle bir şarkı çaldılar ki!'],['n','Sabaha kadar grubun her şarkısını anlatıyor. Bazı kanıtlar mahkemeye değil, sevgiye sunulur.']]},
- {t:'Hiçbir şey söyleme.',d:{huzur:1},f:()=>s.f.silent=1,go:'end',r:[['me','İyi geceler, canım.'],['n','Üç gün sonra kendisi anlatıyor; sen zaten bildiğini söylemiyorsun. Bu da bir tür sevgi. Belki biraz yalnız bir türü.']]}]},
-c7n:{ch:'Bölüm 7 · Nermin\'in defteri',age:45,bg:'home',beats:()=>[
+ {t:'Kanıtları tek tek say.',d:{bag:-2,sezgi:1},f:()=>s.f.inter=1,go:'P6',r:[['me','Bileklik. İadesi geçmiş kitap. Çınlayan kulaklar. Konserdeydin.'],['ada','Sen benim annem misin, dedektifim mi?'],['n','O gece kazandığın tek şey, haklı olmak.']]},
+ {t:'Sadece sor: "Konser nasıldı?"',d:{bag:2},f:()=>s.f.trust=1,go:'P6',r:[['ada','Ne? Sen… nasıl…'],['ada','Tamam. Özür dilerim. Ama anne, en sonda öyle bir şarkı çaldılar ki!'],['n','Sabaha kadar grubun her şarkısını anlatıyor. Bazı kanıtlar mahkemeye değil, sevgiye sunulur.']]},
+ {t:'Hiçbir şey söyleme.',d:{huzur:1},f:()=>s.f.silent=1,go:'P6',r:[['me','İyi geceler, canım.'],['n','Üç gün sonra kendisi anlatıyor; sen zaten bildiğini söylemiyorsun. Bu da bir tür sevgi. Belki biraz yalnız bir türü.']]}]},
+c7n:{ch:'Bölüm 7 · Nermin\'in defteri',age:48,bg:'home',beats:()=>[
  ['n','Nermin Hoca seksen dört yaşında, uykusunda ölüyor. Sana bir defter bırakmış.'],
  ['nermin','"Gördüklerin değil, görmeyi seçtiklerin seni anlatır."']],
  c:()=>[
- {t:'Ders vermeye başla.',d:{kariyer:1,huzur:1},f:()=>s.f.teach=1,go:'end'},
- {t:'Bir kitap yaz.',d:{kariyer:2},f:()=>s.f.book=1,go:'end'},
- {t:'Defteri kapat ve denize git.',d:{huzur:2},go:'end'}]},
+ {t:'Ders vermeye başla.',d:{kariyer:1,huzur:1},f:()=>s.f.teach=1,go:'P6'},
+ {t:'Bir kitap yaz.',d:{kariyer:2},f:()=>s.f.book=1,go:'P6'},
+ {t:'Defteri kapat ve denize git.',d:{huzur:2},go:'P6'}]},
 
 /* açık dünya karşılaşmaları */
 e_simit:{ch:'Karaköy · Rıhtım',bg:'cafe',beats:()=>[['simitci','Simit sıcak abla! Bir de çay mı? Martılara verme ama, alışıyorlar.'],['n','Rıhtımda oturup simitini yiyorsun. Bir martı tam önüne konuyor, sana bakıyor.']],
  c:()=>[{t:'Bir parça at.',d:{huzur:1},go:'_world'},{t:'Martıyla göz göze, sabırla bekle.',d:{sezgi:1},go:'_world',r:[['n','Martı sabırsızlanıp gidiyor. Sabrın da bir gözlem olduğunu hatırlıyorsun.']]}]},
 e_kedi:{ch:'Kuzguncuk · Sokak',bg:'garden',beats:()=>[['n','Bir merdiven basamağında turuncu bir kedi. Bir gözü yarı kapalı; seni süzüyor.'],['n','Yanına çömeliyorsun. Elini kokluyor, sonra kafasını avucuna dayıyor.']],
- c:()=>[{t:'Adını "Tarçın" koy.',d:{huzur:1},f:()=>s.f.cat=1,go:'_world',r:[['n','Tarçın kalkıp peşine düşüyor. Artık şehirde yalnız yürümüyorsun.']]}]},
+ c:()=>[{t:'Onu yanına al.',d:{huzur:1},f:()=>s.f.cat=1,go:'_world',r:[{ask:{q:'Kedinin adını ne koyuyorsun?',store:'cat',def:'Tarçın',ph:'Tarçın'}},{sfx:'chime'},['n','Tarçın kalkıp peşine düşüyor. Artık şehirde yalnız yürümüyorsun.']]},{t:'Sev, sonra yoluna devam et.',d:{huzur:1},go:'_world',r:[['n','Kedi arkandan bakıyor. Belki bir gün yine karşılaşırsınız.']]}]},
 e_balik:{ch:'Galata Köprüsü',bg:'city',beats:()=>[['balikci','Kırk yıldır buradayım kızım. Balık yemi görür, oltayı görmez. İnsan da öyle.'],['balikci','Sen oltayı görenlerdensin. Ama dikkat et; bazen yem de gerçektir.']],
  c:()=>[{t:'"Peki hangisi olduğunu nasıl anlarım?"',d:{sezgi:1},go:'_world',r:[['balikci','Acele etmeyerek. Balık aceleden ölür.']]}]},
 e_muzik:{ch:'Moda · Sahil',bg:'cafe',beats:()=>[['muzisyen','Bu şarkı İstanbul\'da kaybolan şeyler için. Bir eldiven, bir otobüs bileti, bir aşk.'],['n','Gitarın sesi denizin sesine karışıyor. Bir süre kendini dinlemiyorsun, sadece dinliyorsun.']],
  c:()=>[{t:'Bozuk para bırak ve kal.',d:{huzur:1,bag:1},go:'_world'}]},
 e_yankesici:{ch:'Kadıköy · İskele',bg:'ferry',beats:()=>[['n','İskele kalabalık. Önündeki yaşlı kadının çantası açık; yanındaki genç adam fazla yakın duruyor.'],['n','Adamın ceketi kolunun üstünde katlı. Bu sıcakta.']],
  c:()=>[{t:'Kadına seslen: "Teyze, çantanız açık."',d:{sezgi:1,bag:1},go:'_world',r:[['n','Genç adam bir anda kalabalığa karışıyor. Kadın çantasını kapatıp sana dua ediyor.']]},{t:'Bakma, vapuru kaçırma.',d:{huzur:-1},go:'_world',r:[['n','Vapurda bir kadının ağladığını duyuyorsun. Cüzdanı yokmuş.']]}]},
+P1:{world:'period',per:1},P2:{world:'period',per:2},P3:{world:'period',per:3},P4:{world:'period',per:4},P5:{world:'period',per:5},P6:{world:'period',per:6},P7:{world:'period',per:7},
 end:{special:'end'}
 };};
 window.STORY={CAST,IT,SUS,MOT,SC};

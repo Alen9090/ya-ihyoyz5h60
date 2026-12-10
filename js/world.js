@@ -4,41 +4,50 @@ const pip=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const
 const inR=(x,y,r)=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
 
-/* ---------- ŞEHİR ---------- */
+/* ---------- ŞEHİR (3000x4200, Adalar dahil) ---------- */
+const K=1.5,sc=a=>a.map(([x,y,...r])=>[x*K,y*K,...r]);
 const WATER=[[[1050,0],[1260,0],[1300,400],[1200,800],[1280,1200],[1220,1600],[1320,2000],[1500,2350],[2000,2400],[2000,2800],[0,2800],[0,2450],[700,2400],[960,2250],[1000,2000],[1080,1600],[1010,1200],[1090,800],[1000,400]],
- [[0,2060],[700,2080],[1010,2100],[1000,2220],[700,2200],[0,2190]]];
-const BRIDGES=[[560,2040,60,180,'Galata Köprüsü'],[960,880,360,40,'FSM Köprüsü']];
-const isWaterC=(x,y)=>WATER.some(p=>pip(x,y,p));
-const cityBlocked=(x,y)=>x<10||y<10||x>1990||y>2790||(isWaterC(x,y)&&!BRIDGES.some(b=>inR(x,y,b)));
-const LABELS=[['Yeniköy',800,200],['Beykoz',1600,220],['Kuzguncuk',1500,1300],['Üsküdar',1450,1700],['Cihangir',700,1700],['Karaköy',760,1900],['Fatih',300,2280],['Kadıköy · Moda',1720,2180],['Beşiktaş',820,1450],['Sarıyer yolu',500,700],['Boğaziçi',1150,600],['Haliç',300,2125]];
-const PIERS={karakoy:[975,2010,'Karaköy'],kadikoy:[1470,2240,'Kadıköy'],besiktas:[1035,1560,'Beşiktaş'],uskudar:[1265,1560,'Üsküdar'],yenikoy:[985,250,'Yeniköy'],beykoz:[1320,250,'Beykoz']};
-const FERRY={karakoy:'kadikoy',kadikoy:'karakoy',besiktas:'uskudar',uskudar:'besiktas',yenikoy:'beykoz',beykoz:'yenikoy'};
-const SHIP=[[1150,-40],[1150,400],[1150,800],[1150,1200],[1150,1600],[1170,2000],[1250,2300],[1400,2700]];
+ [[0,2060],[700,2080],[1010,2100],[1000,2220],[700,2200],[0,2190]]].map(sc);
+const ISLANDS=[[[1480,3790],[1700,3740],[1800,3860],[1690,3990],[1500,3950]],[[1120,3680],[1300,3650],[1350,3760],[1170,3800]],[[860,3560],[960,3540],[990,3610],[880,3630]]];
+const BRIDGES=[[560*K,2040*K,60*K,180*K,'Galata Köprüsü'],[960*K,880*K,360*K,40*K,'FSM Köprüsü'],[1000*K,1380*K,300*K,36*K,'Boğaziçi Köprüsü']];
+const isWaterC=(x,y)=>WATER.some(p=>pip(x,y,p))&&!ISLANDS.some(p=>pip(x,y,p));
+const cityBlocked=(x,y)=>x<10||y<10||x>2990||y>4190||(isWaterC(x,y)&&!BRIDGES.some(b=>inR(x,y,b)));
+const LABELS=[['Sarıyer',700,200],['Yeniköy',1250,560],['Beykoz',2300,420],['Rumeli Hisarı',1300,1150],['Kandilli',2050,1120],['Bebek',1250,1620],['Çengelköy',2050,1700],['Ortaköy',1300,2020],['Kuzguncuk',2150,1980],['Beşiktaş',1180,2300],['Üsküdar',2100,2500],['Nişantaşı',800,2150],['Levent',700,1400],['Şişli',500,1900],['Cihangir',1050,2580],['Taksim',800,2500],['Karaköy',1140,2860],['Eminönü',800,3330],['Fatih',420,3400],['Balat',250,3180],['Sultanahmet',1000,3500],['Kadıköy',2250,3300],['Moda',2500,3450],['Fenerbahçe',2800,3500],['Haydarpaşa',2150,3120],['Büyükada',1640,3900],['Heybeliada',1230,3740],['Burgazada',920,3600],['Boğaziçi',1720,900],['Haliç',450,3190],['Marmara',800,3900]];
+const PIERS={karakoy:[1462,3015,'Karaköy'],kadikoy:[2205,3360,'Kadıköy'],besiktas:[1552,2340,'Beşiktaş'],uskudar:[1897,2340,'Üsküdar'],yenikoy:[1477,375,'Yeniköy'],beykoz:[1980,375,'Beykoz'],buyukada:[1600,3790,'Büyükada'],adakad:[2240,3420,'Kadıköy (Adalar)']};
+const FERRY={karakoy:'kadikoy',kadikoy:'karakoy',besiktas:'uskudar',uskudar:'besiktas',yenikoy:'beykoz',beykoz:'yenikoy',buyukada:'adakad',adakad:'buyukada'};
+const SHIP=sc([[1150,-40],[1150,400],[1150,800],[1150,1200],[1150,1600],[1170,2000],[1250,2300],[1400,2700]]);
+function snap(x,y){if(!cityBlocked(x,y))return[x,y];for(let r=10;r<400;r+=10)for(let a=0;a<6.28;a+=.4){const nx=x+Math.cos(a)*r,ny=y+Math.sin(a)*r;if(!cityBlocked(nx,ny)&&!cityBlocked(nx+10,ny)&&!cityBlocked(nx-10,ny))return[nx,ny]}return[x,y]}
+Object.keys(PIERS).forEach(k=>{const[a,b]=snap(PIERS[k][0],PIERS[k][1]);PIERS[k][0]=a;PIERS[k][1]=b});
 
-let base=null;
-function buildCity(){
-  const c=document.createElement('canvas');c.width=2000;c.height=2800;const x=c.getContext('2d');
-  x.fillStyle='#24433c';x.fillRect(0,0,2000,2800);
+let blocks=null,trees=null;const chunks=new Map(),CH=600,CS=1.5;
+function genCity(){
+  const r=rng(42);blocks=[];trees=[];
+  for(let i=0;i<3600;i++){const bx=r()*3000,by=r()*4200,w=22+r()*46,h=20+r()*40,c=(r()*7)|0;if(isWaterC(bx+w/2,by+h/2)||isWaterC(bx,by)||isWaterC(bx+w,by+h))continue;blocks.push([bx,by,w,h,c])}
+  for(let i=0;i<700;i++){const tx=r()*3000,ty=r()*4200,rr=6+r()*8,c=r()>.5;if(!isWaterC(tx,ty))trees.push([tx,ty,rr,c])}
+}
+function chunk(cx,cy){
+  const key=cx+','+cy;if(chunks.has(key)){const c=chunks.get(key);chunks.delete(key);chunks.set(key,c);return c}
+  const c=document.createElement('canvas');c.width=CH*CS;c.height=CH*CS;const x=c.getContext('2d');x.scale(CS,CS);x.translate(-cx*CH,-cy*CH);
+  const X0=cx*CH,Y0=cy*CH,X1=X0+CH,Y1=Y0+CH,ins=(a,b,w,h)=>a+w>X0&&a<X1&&b+h>Y0&&b<Y1;
+  x.fillStyle='#24433c';x.fillRect(X0,Y0,CH,CH);
   x.strokeStyle='#2d5047';x.lineWidth=6;
-  for(let i=0;i<2000;i+=90){x.beginPath();x.moveTo(i,0);x.lineTo(i+60,2800);x.stroke()}
-  for(let j=0;j<2800;j+=90){x.beginPath();x.moveTo(0,j);x.lineTo(2000,j+30);x.stroke()}
-  const r=rng(42),roofs=['#3b5d55','#46675d','#6b4d43','#7a5a49','#355761','#5e6f52','#8a6a55'];
-  for(let i=0;i<1500;i++){
-    const bx=r()*2000,by=r()*2800,w=22+r()*46,h=20+r()*40;
-    if(isWaterC(bx+w/2,by+h/2)||isWaterC(bx,by)||isWaterC(bx+w,by+h))continue;
-    x.fillStyle='#0003';x.fillRect(bx+4,by+5,w,h);
-    x.fillStyle=roofs[(r()*roofs.length)|0];x.fillRect(bx,by,w,h);
-    x.fillStyle='#ffffff10';x.fillRect(bx,by,w,4);
-  }
-  for(let i=0;i<260;i++){const tx=r()*2000,ty=r()*2800;if(isWaterC(tx,ty))continue;x.fillStyle=r()>.5?'#2f6a4a':'#3a7a52';x.beginPath();x.arc(tx,ty,6+r()*8,0,7);x.fill()}
-  x.fillStyle='#0e2c35';WATER.forEach(p=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()});
-  x.strokeStyle='#3f6b6a';x.lineWidth=5;WATER.forEach(p=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke()});
-  x.fillStyle='#2b4a46';x.beginPath();x.arc(1250,2150,16,0,7);x.fill();x.fillStyle='#e9efe8';x.fillRect(1246,2134,8,16);x.fillStyle='#ff7a5c';x.beginPath();x.moveTo(1242,2136);x.lineTo(1250,2122);x.lineTo(1258,2136);x.fill();
+  for(let i=-200;i<3200;i+=90){x.beginPath();x.moveTo(i,0);x.lineTo(i+60,4200);x.stroke()}
+  for(let j=0;j<4200;j+=90){x.beginPath();x.moveTo(0,j);x.lineTo(3000,j+30);x.stroke()}
+  const roofs=['#3b5d55','#46675d','#6b4d43','#7a5a49','#355761','#5e6f52','#8a6a55'];
+  blocks.forEach(([bx,by,w,h,ci])=>{if(!ins(bx-6,by-6,w+12,h+12))return;x.fillStyle='#0003';x.fillRect(bx+4,by+5,w,h);x.fillStyle=roofs[ci];x.fillRect(bx,by,w,h);x.fillStyle='#ffffff10';x.fillRect(bx,by,w,4)});
+  trees.forEach(([tx,ty,rr,cc])=>{if(!ins(tx-rr,ty-rr,rr*2,rr*2))return;x.fillStyle=cc?'#2f6a4a':'#3a7a52';x.beginPath();x.arc(tx,ty,rr,0,7);x.fill()});
+  const poly=p=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath()};
+  x.fillStyle='#0e2c35';WATER.forEach(p=>{poly(p);x.fill()});
+  x.strokeStyle='#3f6b6a';x.lineWidth=5;WATER.forEach(p=>{poly(p);x.stroke()});
+  ISLANDS.forEach(p=>{poly(p);x.fillStyle='#2a4a40';x.fill();x.strokeStyle='#4a7a6a';x.stroke()});
+  blocks.forEach(([bx,by,w,h,ci])=>{if(!ins(bx,by,w,h)||!ISLANDS.some(p=>pip(bx+w/2,by+h/2,p)))return;x.fillStyle=roofs[ci];x.fillRect(bx,by,w,h)});
+  x.fillStyle='#2b4a46';x.beginPath();x.arc(1875,3225,22,0,7);x.fill();x.fillStyle='#e9efe8';x.fillRect(1869,3200,12,22);x.fillStyle='#ff7a5c';x.beginPath();x.moveTo(1863,3203);x.lineTo(1875,3183);x.lineTo(1887,3203);x.fill();
   BRIDGES.forEach(([bx,by,w,h])=>{x.fillStyle='#0006';x.fillRect(bx+6,by+8,w,h);x.fillStyle='#8f9894';x.fillRect(bx,by,w,h);x.strokeStyle='#d8ded9';x.lineWidth=2;x.strokeRect(bx+2,by+2,w-4,h-4)});
-  x.fillStyle='#c9cfcb';[[1060,870],[1230,870]].forEach(([a,b])=>{x.fillRect(a,b-30,10,80)});
-  x.fillStyle='#d9cbb6';x.beginPath();x.arc(760,1930,16,0,7);x.fill();x.fillStyle='#ff7a5c';x.beginPath();x.moveTo(744,1930);x.lineTo(760,1900);x.lineTo(776,1930);x.fill();
-  x.font='600 34px "Young Serif",Georgia,serif';x.textAlign='center';
-  LABELS.forEach(([t,a,b])=>{x.fillStyle='#e9efe838';x.fillText(t,a,b)});
+  x.fillStyle='#c9cfcb';[[1590,1305],[1845,1305],[1560,2050],[1890,2050]].forEach(([a,b])=>x.fillRect(a,b-40,12,110));
+  x.fillStyle='#d9cbb6';x.beginPath();x.arc(1140,2895,22,0,7);x.fill();x.fillStyle='#ff7a5c';x.beginPath();x.moveTo(1118,2895);x.lineTo(1140,2852);x.lineTo(1162,2895);x.fill();
+  x.font='600 40px "Young Serif",Georgia,serif';x.textAlign='center';
+  LABELS.forEach(([t,a,b])=>{if(!ins(a-260,b-50,520,70))return;x.fillStyle='#e9efe838';x.fillText(t,a,b)});
+  chunks.set(key,c);if(chunks.size>9)chunks.delete(chunks.keys().next().value);
   return c;
 }
 
@@ -87,11 +96,11 @@ function drawPerson(c,x,y,o,ph,dir,s=1,moving=false){
 function meLook(){const m=W.me();return{cloth:ART.CLOTH[m.cloth],skin:ART.SKIN[m.skin],hc:ART.HAIRC[m.hc],long:['uzun','dalga','at'].includes(m.hair),bun:m.hair==='topuz'}}
 
 function setupCity(){
-  if(!base)base=buildCity();
-  map={kind:'city',w:2000,h:2800};
+  if(!blocks)genCity();
+  map={kind:'city',w:3000,h:4200};
   const r=rng(7);peds=[];
   const cols=['#ff7a5c','#7cc4b4','#d8b26e','#e9efe8','#8a4fa0','#2c4f7c','#6b2d3c'],sk=ART.SKIN,hcs=ART.HAIRC;
-  while(peds.length<46){const x=r()*2000,y=r()*2800;if(!cityBlocked(x,y))peds.push({x,y,a:r()*7,o:{cloth:cols[(r()*7)|0],skin:sk[(r()*6)|0],hc:hcs[(r()*5)|0],long:r()>.5},ph:r()*9,t:r()*4})}
+  while(peds.length<110){const x=r()*3000,y=r()*4200;if(!cityBlocked(x,y))peds.push({x,y,a:r()*7,o:{cloth:cols[(r()*7)|0],skin:sk[(r()*6)|0],hc:hcs[(r()*5)|0],long:r()>.5},ph:r()*9,t:r()*4})}
   ships=[{t:0,sp:.018},{t:.45,sp:.012},{t:.8,sp:.02}];
 }
 function setupRoom(id){const R=ROOMS[id];map={kind:'room',id,...R};peds=[];ships=[]}
@@ -130,10 +139,10 @@ function draw(){
   const c=ctx;c.clearRect(0,0,vw,vh);
   c.save();c.translate(-cam.x,-cam.y);
   if(map.kind==='city'){
-    c.drawImage(base,cam.x,cam.y,vw,vh,cam.x,cam.y,vw,vh);
+    for(let cx=Math.floor(cam.x/CH);cx<=Math.floor((cam.x+vw)/CH);cx++)for(let cy=Math.floor(cam.y/CH);cy<=Math.floor((cam.y+vh)/CH);cy++)if(cx>=0&&cy>=0&&cx<5&&cy<7)c.drawImage(chunk(cx,cy),cx*CH,cy*CH,CH,CH);
     c.save();c.beginPath();WATER.forEach(p=>{p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.closePath()});c.clip();
     c.fillStyle='#ffffff22';
-    for(let i=0;i<80;i++){const gx=((i*137)%2000)+Math.sin(time*.6+i)*18,gy=((i*251)%2800)+((time*12+i*9)%40);if(gx>cam.x-40&&gx<cam.x+vw+40&&gy>cam.y-40&&gy<cam.y+vh+40)c.fillRect(gx,gy,22,2)}
+    for(let i=0;i<160;i++){const gx=((i*137)%3000)+Math.sin(time*.6+i)*18,gy=((i*251)%4200)+((time*12+i*9)%40);if(gx>cam.x-40&&gx<cam.x+vw+40&&gy>cam.y-40&&gy<cam.y+vh+40)c.fillRect(gx,gy,22,2)}
     c.restore();
     ships.forEach((s,i)=>{const[x,y]=shipPos(s.t);c.fillStyle='#0005';c.fillRect(x-8,y-26,22,56);c.fillStyle=i==1?'#c9a063':'#e9efe8';c.beginPath();c.roundRect(x-11,y-30,22,56,9);c.fill();c.fillStyle='#ff7a5c';c.fillRect(x-4,y-8,8,10);c.fillStyle='#ffffff33';c.fillRect(x-1,y+28,2,30)});
   }else drawRoom(c);
@@ -225,7 +234,7 @@ W.sail=function(from,cb){
   const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;P.x=sx+(b[0]-sx)*e;P.y=sy+(b[1]-sy)*e;if(k<1)requestAnimationFrame(step);else{W.ferry=null;locked=false;if(cat){cat.x=P.x-20;cat.y=P.y}cb&&cb()}};
   requestAnimationFrame(step);
 };
-W.blockedAt=(x,y)=>cityBlocked(x,y);
+W.blockedAt=(x,y)=>cityBlocked(x,y);W.snap=snap;W.K=K;
 W.PIERS=PIERS;W.FERRY=FERRY;W.ROOMS=ROOMS;
 W.spots=()=>[];
 window.WORLD=W;
